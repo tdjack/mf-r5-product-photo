@@ -23,7 +23,7 @@ class Slot:
 SLOTS = (
     Slot("PRODUCT", "material, colour, finish", "matte sage ceramic mug"),
     Slot("SURFACE", "", "pale oak board"),
-    Slot("BACKGROUND", "", "warm-white"),
+    Slot("BACKGROUND", "pale", "warm-white"),
     Slot("LIGHTING", "large softbox 45° left, white fill right",
          "large softbox 45° left, white fill right"),
     Slot("ANGLE", "eye-level, slight 3/4 turn", "eye-level, slight 3/4 turn"),
@@ -38,7 +38,7 @@ HEAD = "Studio e-commerce photo of "
 MID_A = ", centred, filling 80% of frame, on "
 MID_B = ", seamless "
 MID_C = " backdrop, "
-TAIL = (", crisp detail, true colour, soft shadow, square crop; "
+TAIL = (", crisp detail, true colour, soft shadow, 1:1 crop; "
         "no hands/clutter/text/watermark.")
 
 
@@ -75,6 +75,7 @@ def validate(entry, template, example):
         assert "[" + decision in template, decision
     # The example resolves every slot: no brackets survive substitution.
     assert "[" not in example and "]" not in example
+    assert all(s.example in example for s in SLOTS)
     # Reusability: template and example share the exact same skeleton.
     assert template.split("[")[0] == example.split("matte")[0]
 
